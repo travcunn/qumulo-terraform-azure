@@ -515,7 +515,7 @@ variable "ns_allow_cidrs" {
 }
 
 variable "ns_provision" {
-  description = "OPTIONAL: Deploy a Qumulo NeuralSearch appliance VM for this cluster, in the cluster's VNet and subnet and in a separate <resource_group_name>-search resource group. Requires qumulo provider 1.4.19 or later."
+  description = "OPTIONAL: Deploy a Qumulo NeuralSearch appliance VM for this cluster, in the cluster's VNet and subnet and in a separate <resource_group_name>-search resource group. Requires qumulo provider 1.4.26 or later."
   type        = bool
   default     = false
   nullable    = false
