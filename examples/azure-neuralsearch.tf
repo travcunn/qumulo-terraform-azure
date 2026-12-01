@@ -27,11 +27,11 @@ module "cloud_native_qumulo_neuralsearch" {
   deletion_protection             = true
 
   #------------NEURALSEARCH------------------
-  neuralsearch_provision = true
+  ns_provision = true
   # Null keeps the VirtualNetwork service tag. Setting CIDRs replaces it.
-  neuralsearch_allow_cidrs = ["10.0.0.0/8"]
+  ns_allow_cidrs = ["10.0.0.0/8"]
   # Null keeps the provider default, Standard_D16as_v5.
-  neuralsearch_vm_type = null
+  ns_vm_type = null
 }
 
 output "neuralsearch_ui_url" {

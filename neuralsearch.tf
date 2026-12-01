@@ -29,15 +29,15 @@
 #the appliance out of the cluster resource group, which the floating-IP reconciler
 #check in main.tf requires to stay dedicated to the cluster.
 resource "qumulo_neuralsearch_azure" "search" {
-  count    = var.neuralsearch_provision ? 1 : 0
+  count    = var.ns_provision ? 1 : 0
   provider = qumulo
 
-  allow_cidrs         = var.neuralsearch_allow_cidrs
+  allow_cidrs         = var.ns_allow_cidrs
   cluster_reference   = qumulo_filesystem_azure.cluster.cluster_reference
   deletion_protection = var.deletion_protection
   ssh_public_key      = local.ssh_public_key
   tags                = var.tags
-  vm_type             = var.neuralsearch_vm_type
+  vm_type             = var.ns_vm_type
 
   timeouts {
     create = "${tostring(coalesce(var.provider_create_timeout_minutes, var.provider_timeout_minutes))}m"

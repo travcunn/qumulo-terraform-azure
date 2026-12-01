@@ -58,7 +58,7 @@ run "default_is_disabled" {
 
   assert {
     condition     = length(qumulo_neuralsearch_azure.search) == 0
-    error_message = "NeuralSearch must not be provisioned unless neuralsearch_provision is true."
+    error_message = "NeuralSearch must not be provisioned unless ns_provision is true."
   }
 }
 
@@ -66,12 +66,12 @@ run "enabled" {
   command = plan
 
   variables {
-    neuralsearch_provision = true
+    ns_provision = true
   }
 
   assert {
     condition     = length(qumulo_neuralsearch_azure.search) == 1
-    error_message = "neuralsearch_provision = true must create exactly one appliance."
+    error_message = "ns_provision = true must create exactly one appliance."
   }
 
   assert {
@@ -96,17 +96,17 @@ run "enabled_with_allow_cidrs" {
   command = plan
 
   variables {
-    neuralsearch_provision   = true
-    neuralsearch_allow_cidrs = ["10.20.0.0/16"]
+    ns_provision   = true
+    ns_allow_cidrs = ["10.20.0.0/16"]
   }
 
   assert {
     condition     = length(qumulo_neuralsearch_azure.search) == 1
-    error_message = "neuralsearch_provision = true must create exactly one appliance."
+    error_message = "ns_provision = true must create exactly one appliance."
   }
 
   assert {
     condition     = qumulo_neuralsearch_azure.search[0].allow_cidrs == toset(["10.20.0.0/16"])
-    error_message = "neuralsearch_allow_cidrs must pass through to the appliance's allow_cidrs."
+    error_message = "ns_allow_cidrs must pass through to the appliance's allow_cidrs."
   }
 }

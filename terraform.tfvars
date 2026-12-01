@@ -204,9 +204,9 @@ disable_public_network_access_post_deploy = false
 #    subnet's address prefixes) already covers it because the appliance sits in the same subnet.
 # Deletion protection follows deletion_protection (a CanNotDelete lock on the appliance VM).
 # See README "NeuralSearch (optional)".
-# neuralsearch_provision   - (OPTIONAL, default false) Deploy the NeuralSearch appliance.
-# neuralsearch_allow_cidrs - (OPTIONAL) CIDR blocks allowed to reach the UI on TCP 443. Null keeps the VirtualNetwork service tag (VNet, peered VNets, VPN and ExpressRoute ranges). Setting it replaces the tag.
-# neuralsearch_vm_type     - (OPTIONAL) Azure VM size for the appliance. Null keeps the provider default, Standard_D16as_v5.
-neuralsearch_provision   = false
-neuralsearch_allow_cidrs = null
-neuralsearch_vm_type     = null
+# ns_provision   - (OPTIONAL, default false) Deploy the NeuralSearch appliance.
+# ns_allow_cidrs - (OPTIONAL) CIDR blocks allowed to reach the UI on TCP 443. Null keeps the VirtualNetwork service tag (VNet, peered VNets, VPN and ExpressRoute ranges). Setting it replaces the tag.
+# ns_vm_type     - (OPTIONAL) Azure VM size for the appliance. Null keeps the provider default, Standard_D16as_v5.
+ns_provision   = false
+ns_allow_cidrs = null
+ns_vm_type     = null

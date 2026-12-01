@@ -77,17 +77,17 @@ output "endpoints" {
 }
 
 output "neuralsearch_ui_url" {
-  description = "HTTPS URL of the NeuralSearch web UI (private IP, self-signed certificate). Null when neuralsearch_provision is false."
+  description = "HTTPS URL of the NeuralSearch web UI (private IP, self-signed certificate). Null when ns_provision is false."
   value       = one(qumulo_neuralsearch_azure.search[*].ui_url)
 }
 
 output "neuralsearch_private_ip" {
-  description = "Private IP address of the NeuralSearch appliance. Null when neuralsearch_provision is false."
+  description = "Private IP address of the NeuralSearch appliance. Null when ns_provision is false."
   value       = one(qumulo_neuralsearch_azure.search[*].private_ip)
 }
 
 output "neuralsearch_vm_id" {
-  description = "Azure resource ID of the NeuralSearch appliance VM. Null when neuralsearch_provision is false."
+  description = "Azure resource ID of the NeuralSearch appliance VM. Null when ns_provision is false."
   value       = one(qumulo_neuralsearch_azure.search[*].vm_id)
 }
 

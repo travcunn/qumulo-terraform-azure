@@ -437,27 +437,6 @@ variable "networking_mode" {
   }
 }
 
-variable "neuralsearch_allow_cidrs" {
-  description = "OPTIONAL: CIDR blocks allowed to reach the NeuralSearch UI on TCP 443. Null keeps the VirtualNetwork service tag, which covers the VNet, peered VNets, and VPN or ExpressRoute on-premises ranges. Setting it replaces the tag."
-  type        = list(string)
-  default     = null
-  nullable    = true
-}
-
-variable "neuralsearch_provision" {
-  description = "OPTIONAL: Deploy a Qumulo NeuralSearch appliance VM for this cluster, in the cluster's VNet and subnet and in a separate <resource_group_name>-search resource group. Requires qumulo provider 1.4.19 or later."
-  type        = bool
-  default     = false
-  nullable    = false
-}
-
-variable "neuralsearch_vm_type" {
-  description = "OPTIONAL: Azure VM size for the NeuralSearch appliance. Null keeps the provider default, Standard_D16as_v5."
-  type        = string
-  default     = null
-  nullable    = true
-}
-
 variable "nexus_account_id" {
   description = "OPTIONAL: Qumulo Nexus organization ID to onboard newly-created clusters to. Only relevant when nexus_api_token_or_keyvault_secret_id is set; omit to let the provider auto-resolve the organization from the token's binding."
   type        = number
@@ -523,6 +502,27 @@ variable "node_hooks_files" {
 
 variable "node_replacement_when_changed" {
   description = "OPTIONAL: A pure change-trigger, not a real setting -- the value itself is never inspected. Leave it at its default and this does nothing. When you edit it to a new value (e.g. today's date, a short note, an incrementing number) with no other change, the provider issues a full cluster replace: every node is rebuilt one at a time, with the same vm_type and node_count, exactly as if you had changed vm_type. Use it to force a rebuild for reasons Terraform can't otherwise detect from your configuration -- for example, adopting an underlying disk-layout or tunable fix that only takes effect on newly-built nodes. Requires a provider version that ships node_replacement_when_changed on qumulo_filesystem_azure; check versions.tf."
+  type        = string
+  default     = null
+  nullable    = true
+}
+
+variable "ns_allow_cidrs" {
+  description = "OPTIONAL: CIDR blocks allowed to reach the NeuralSearch UI on TCP 443. Null keeps the VirtualNetwork service tag, which covers the VNet, peered VNets, and VPN or ExpressRoute on-premises ranges. Setting it replaces the tag."
+  type        = list(string)
+  default     = null
+  nullable    = true
+}
+
+variable "ns_provision" {
+  description = "OPTIONAL: Deploy a Qumulo NeuralSearch appliance VM for this cluster, in the cluster's VNet and subnet and in a separate <resource_group_name>-search resource group. Requires qumulo provider 1.4.19 or later."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
+variable "ns_vm_type" {
+  description = "OPTIONAL: Azure VM size for the NeuralSearch appliance. Null keeps the provider default, Standard_D16as_v5."
   type        = string
   default     = null
   nullable    = true
